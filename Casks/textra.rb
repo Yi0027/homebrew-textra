@@ -10,13 +10,19 @@ cask "textra" do
   desc "Local-first Markdown editor and knowledge base for macOS"
   homepage "https://github.com/Yi0027/Textra"
 
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
   depends_on macos: ">= :sequoia"
 
   app "Textra.app"
 
   postflight do
     system_command "/usr/bin/xattr",
-                   args: ["-cr", "#{appdir}/Textra.app"]
+                   args: ["-cr", "#{appdir}/Textra.app"],
+                   must_succeed: false
   end
 
   zap trash: [
